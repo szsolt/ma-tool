@@ -1,0 +1,54 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ma-tool"
+dynamic = ["version"]
+description = "Music Assistant CLI for people and AI agents: search, play, queue and volume"
+readme = "README.md"
+requires-python = ">=3.13"
+license = "MIT"
+authors = [{ name = "Zsolt Sz" }]
+keywords = ["music-assistant", "cli", "music", "smart-home", "ai-agents"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Multimedia :: Sound/Audio",
+    "Typing :: Typed",
+]
+dependencies = ["typer>=0.15", "music-assistant-client>=1.12"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0",
+    "ruff==0.17.8",
+    "mypy==2.5.0",
+    "pytest-xdist>=3.8",
+]
+
+[project.scripts]
+ma-tool = "ma_tool.cli:main"
+
+[tool.hatch.version]
+path = "ma_tool/__init__.py"
+
+[tool.hatch.build.targets.sdist]
+include = ["ma_tool", "tests", "skills", "README.md", "CHANGELOG.md", "LICENSE", "pyproject.toml"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["ma_tool"]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "W"]
+
+[tool.mypy]
+strict = true
