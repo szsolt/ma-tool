@@ -10,9 +10,10 @@ Each run connects, does one thing, and exits.
 Needs Python 3.13 or newer.
 
 ```bash
-git clone https://github.com/szsolt/ma-tool
-uv tool install ./ma-tool
+uv tool install ma-tool
 ```
+
+Or run it without installing: `uvx ma-tool --help`.
 
 Create a long-lived access token in your Music Assistant user profile, then set:
 
@@ -39,13 +40,15 @@ ma-tool transfer kitchen office                # Move the music
 - `call` sends any other API command. Your server lists them at `/api-docs`.
 - Errors go to stderr with a non-zero exit code.
 
-Run `ma-tool --help` for all commands. [The skill](skills/ma-tool.md) has more examples.
+Run `ma-tool --help` for all commands. [The skill](https://github.com/szsolt/ma-tool/blob/master/skills/ma-tool.md) has more examples.
 
 ## AI agents
 
-Install the skill for Claude Code:
+The skill teaches Claude Code how to use `ma-tool`. To install it:
 
 ```bash
+git clone https://github.com/szsolt/ma-tool
+cd ma-tool
 ./scripts/install-skill.sh
 ```
 

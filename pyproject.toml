@@ -23,6 +23,11 @@ classifiers = [
 ]
 dependencies = ["typer>=0.15", "music-assistant-client>=1.12"]
 
+[project.urls]
+Homepage = "https://github.com/szsolt/ma-tool"
+Repository = "https://github.com/szsolt/ma-tool"
+Issues = "https://github.com/szsolt/ma-tool/issues"
+
 [dependency-groups]
 dev = [
     "pytest>=9.0",

@@ -1,11 +1,13 @@
 ---
 name: ma-tool
-description: Search, play and control music with the ma-tool CLI for Music Assistant. Use when the user asks what is playing, wants to play, pause, skip or queue music, change speaker volume, group speakers, browse the music library, or check Music Assistant providers. Requires ma-tool and MASS_SERVER/MASS_TOKEN set.
+description: Search, play and control music with the ma-tool CLI for Music Assistant. Use when the user asks what is playing, wants to play, pause, skip or queue music, change speaker volume, group speakers, browse the music library, or check Music Assistant providers. Requires ma-tool (https://github.com/szsolt/ma-tool), or uv to run it via uvx, and MASS_SERVER/MASS_TOKEN set.
 ---
 
 # ma-tool — Music Assistant CLI
 
 Put `-o json` before the command for structured output. Errors go to stderr with exit code 1.
+
+If `ma-tool` is not on PATH, run it as `uvx ma-tool <args>`. To install it: `uv tool install ma-tool`.
 
 ## Rules
 
